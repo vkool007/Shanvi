@@ -102,7 +102,7 @@ function App() {
             <div className="doctor-card animate-float">
               <div className="doctor-avatar">
                 <div className="avatar-ring"></div>
-                <span role="img" aria-label="doctor">&#129490;</span>
+                <img src="/doctor-photo.jpg" alt="Dr. Vinay Kumar" className="doctor-photo" />
               </div>
               <h3>Dr. Vinay Kumar</h3>
               <p className="degree">B.H.M.S.</p>
