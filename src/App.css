@@ -1,3 +1,190 @@
+/* ===== KEYFRAME ANIMATIONS ===== */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.05); opacity: 0.9; }
+}
+
+@keyframes pulseRing {
+  0% { transform: scale(0.8); opacity: 0.5; }
+  100% { transform: scale(2.5); opacity: 0; }
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  10% { transform: scale(1.1); }
+  20% { transform: scale(1); }
+  30% { transform: scale(1.15); }
+  40% { transform: scale(1); }
+}
+
+@keyframes expandWidth {
+  from { width: 0; }
+  to { width: 60px; }
+}
+
+@keyframes floatParticle {
+  0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.6; }
+  90% { opacity: 0.6; }
+  100% { transform: translateY(-100px) rotate(720deg); opacity: 0; }
+}
+
+@keyframes popIn {
+  0% { transform: scale(0.5); opacity: 0; }
+  70% { transform: scale(1.05); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes drawHeartbeat {
+  from { stroke-dashoffset: 2000; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes badgePulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.5); }
+}
+
+@keyframes avatarRing {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes cardReveal {
+  from { opacity: 0; transform: translateY(30px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ===== ANIMATION CLASSES ===== */
+.animate-fade-up {
+  opacity: 0;
+  animation: fadeUp 0.8s ease forwards;
+}
+
+.animate-slide-in {
+  opacity: 0;
+  animation: slideInLeft 0.6s ease forwards;
+}
+
+.animate-slide-right {
+  opacity: 0;
+}
+
+.animate-in .animate-slide-right {
+  animation: slideInRight 0.6s ease forwards;
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.animate-expand {
+  animation: expandWidth 1s ease forwards;
+}
+
+.animate-pop {
+  opacity: 0;
+}
+
+.animate-in .animate-pop {
+  animation: popIn 0.5s ease forwards;
+}
+
+.animate-card {
+  opacity: 0;
+}
+
+.animate-in .animate-card {
+  animation: cardReveal 0.6s ease forwards;
+}
+
+.animate-row {
+  opacity: 0;
+}
+
+.animate-in .animate-row {
+  animation: fadeUp 0.5s ease forwards;
+}
+
+/* Animation delays */
+.delay-1 { animation-delay: 0.15s !important; }
+.delay-2 { animation-delay: 0.3s !important; }
+.delay-3 { animation-delay: 0.45s !important; }
+
+.animate-in .animate-card:nth-child(1) { animation-delay: 0.05s; }
+.animate-in .animate-card:nth-child(2) { animation-delay: 0.1s; }
+.animate-in .animate-card:nth-child(3) { animation-delay: 0.15s; }
+.animate-in .animate-card:nth-child(4) { animation-delay: 0.2s; }
+.animate-in .animate-card:nth-child(5) { animation-delay: 0.25s; }
+.animate-in .animate-card:nth-child(6) { animation-delay: 0.3s; }
+.animate-in .animate-card:nth-child(7) { animation-delay: 0.35s; }
+.animate-in .animate-card:nth-child(8) { animation-delay: 0.4s; }
+.animate-in .animate-card:nth-child(9) { animation-delay: 0.45s; }
+
+.animate-in .animate-row:nth-child(1) { animation-delay: 0.05s; }
+.animate-in .animate-row:nth-child(2) { animation-delay: 0.1s; }
+.animate-in .animate-row:nth-child(3) { animation-delay: 0.15s; }
+.animate-in .animate-row:nth-child(4) { animation-delay: 0.2s; }
+.animate-in .animate-row:nth-child(5) { animation-delay: 0.25s; }
+.animate-in .animate-row:nth-child(6) { animation-delay: 0.3s; }
+.animate-in .animate-row:nth-child(7) { animation-delay: 0.35s; }
+
+/* ===== FLOATING MEDICAL PARTICLES ===== */
+.medical-particles {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  font-size: 1.5rem;
+  color: rgba(46, 125, 50, 0.08);
+  font-weight: 700;
+  animation: floatParticle linear infinite;
+}
+
+.particle-1 { left: 10%; animation-duration: 18s; animation-delay: 0s; font-size: 2rem; }
+.particle-2 { left: 30%; animation-duration: 22s; animation-delay: 3s; font-size: 1.5rem; }
+.particle-3 { left: 50%; animation-duration: 16s; animation-delay: 6s; font-size: 2.5rem; }
+.particle-4 { left: 70%; animation-duration: 20s; animation-delay: 2s; font-size: 1.8rem; }
+.particle-5 { left: 90%; animation-duration: 24s; animation-delay: 5s; font-size: 2rem; }
+
 /* ===== NAVBAR ===== */
 .navbar {
   position: fixed;
@@ -26,19 +213,27 @@
   text-decoration: none;
 }
 
-.logo-icon {
-  font-size: 2rem;
+.logo-icon-wrapper {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  animation: heartbeat 3s ease-in-out infinite;
+}
+
+.vhc-logo {
+  width: 100%;
+  height: 100%;
 }
 
 .logo-text h1 {
   font-family: 'Playfair Display', serif;
-  font-size: 1.4rem;
+  font-size: 1.2rem;
   color: #2e7d32;
   line-height: 1.2;
 }
 
 .logo-text span {
-  font-size: 0.75rem;
+  font-size: 0.7rem;
   color: #666;
   letter-spacing: 1px;
   text-transform: uppercase;
@@ -109,6 +304,29 @@
   pointer-events: none;
 }
 
+.hero-bg-animation {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.pulse-ring {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border: 2px solid rgba(46, 125, 50, 0.1);
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation: pulseRing 4s ease-out infinite;
+}
+
+.pulse-ring-2 { animation-delay: 1.3s; }
+.pulse-ring-3 { animation-delay: 2.6s; }
+
 .hero-content {
   max-width: 1200px;
   margin: 0 auto;
@@ -124,7 +342,9 @@
 }
 
 .hero-badge {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   background: rgba(46, 125, 50, 0.15);
   color: #2e7d32;
   padding: 6px 16px;
@@ -133,6 +353,14 @@
   font-weight: 600;
   margin-bottom: 20px;
   letter-spacing: 0.5px;
+}
+
+.badge-pulse {
+  width: 8px;
+  height: 8px;
+  background: #2e7d32;
+  border-radius: 50%;
+  animation: badgePulse 2s ease-in-out infinite;
 }
 
 .hero-text h2 {
@@ -175,7 +403,13 @@
   cursor: pointer;
   transition: all 0.3s;
   text-decoration: none;
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-icon {
+  font-size: 1.1rem;
 }
 
 .btn-primary:hover {
@@ -232,6 +466,15 @@
   margin: 0 auto 24px;
   font-size: 4rem;
   box-shadow: 0 8px 30px rgba(46, 125, 50, 0.3);
+  position: relative;
+}
+
+.avatar-ring {
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: 3px dashed rgba(46, 125, 50, 0.3);
+  animation: avatarRing 12s linear infinite;
 }
 
 .doctor-card h3 {
@@ -264,6 +507,12 @@
   background: #f1f8e9;
   padding: 14px 8px;
   border-radius: 12px;
+  transition: all 0.3s;
+}
+
+.stat:hover {
+  background: #e8f5e9;
+  transform: scale(1.05);
 }
 
 .stat .number {
@@ -277,6 +526,26 @@
   color: #666;
   text-transform: uppercase;
   letter-spacing: 0.5px;
+}
+
+/* Heartbeat Line */
+.heartbeat-line {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 80px;
+  opacity: 0.5;
+}
+
+.heartbeat-line svg {
+  width: 100%;
+  height: 100%;
+}
+
+.heartbeat-path {
+  stroke-dasharray: 2000;
+  animation: drawHeartbeat 4s linear infinite;
 }
 
 /* ===== ABOUT SECTION ===== */
@@ -307,7 +576,7 @@
 .section-header .underline {
   width: 60px;
   height: 3px;
-  background: #66bb6a;
+  background: linear-gradient(90deg, #2e7d32, #66bb6a);
   margin: 16px auto 0;
   border-radius: 2px;
 }
@@ -341,6 +610,12 @@
   padding: 20px;
   border-radius: 12px;
   border-left: 4px solid #66bb6a;
+  transition: all 0.3s;
+}
+
+.highlight-item:hover {
+  transform: translateX(8px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
 }
 
 .highlight-icon {
@@ -381,6 +656,24 @@
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
   transition: all 0.3s;
   border: 1px solid transparent;
+  position: relative;
+  overflow: hidden;
+}
+
+.service-card::before {
+  content: '+';
+  position: absolute;
+  top: -20px;
+  right: -20px;
+  font-size: 6rem;
+  color: rgba(46, 125, 50, 0.04);
+  font-weight: 700;
+  transition: all 0.3s;
+}
+
+.service-card:hover::before {
+  color: rgba(46, 125, 50, 0.08);
+  transform: rotate(15deg);
 }
 
 .service-card:hover {
@@ -392,6 +685,11 @@
 .service-icon {
   font-size: 2.5rem;
   margin-bottom: 16px;
+  transition: transform 0.3s;
+}
+
+.service-card:hover .service-icon {
+  transform: scale(1.2);
 }
 
 .service-card h3 {
@@ -489,6 +787,16 @@
   border: 1px solid #ffe0b2;
 }
 
+.timing-note a {
+  color: #e65100;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.timing-note a:hover {
+  text-decoration: underline;
+}
+
 /* ===== CONTACT SECTION ===== */
 .contact {
   padding: 100px 5%;
@@ -520,6 +828,11 @@
 .contact-icon {
   font-size: 2.5rem;
   margin-bottom: 16px;
+  transition: transform 0.3s;
+}
+
+.contact-card:hover .contact-icon {
+  animation: pulse 0.6s ease;
 }
 
 .contact-card h3 {
@@ -563,11 +876,32 @@
 
 .why-item {
   padding: 30px 20px;
+  transition: all 0.3s;
+}
+
+.why-item:hover {
+  transform: translateY(-6px);
+}
+
+.why-icon-wrapper {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 16px;
+  background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+}
+
+.why-item:hover .why-icon-wrapper {
+  background: linear-gradient(135deg, #c8e6c9, #a5d6a7);
+  transform: scale(1.1);
 }
 
 .why-icon {
-  font-size: 3rem;
-  margin-bottom: 16px;
+  font-size: 2.2rem;
 }
 
 .why-item h3 {
@@ -585,7 +919,7 @@
 
 /* ===== FOOTER ===== */
 .footer {
-  background: #1b5e20;
+  background: linear-gradient(135deg, #1b5e20, #2e7d32);
   color: white;
   padding: 50px 5% 24px;
 }
@@ -594,14 +928,19 @@
   max-width: 1200px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 40px;
   margin-bottom: 40px;
 }
 
+.footer-logo {
+  display: inline-block;
+  vertical-align: middle;
+}
+
 .footer-section h3 {
   font-family: 'Playfair Display', serif;
-  font-size: 1.3rem;
+  font-size: 1.2rem;
   margin-bottom: 16px;
 }
 
@@ -695,6 +1034,14 @@
   .footer-content {
     grid-template-columns: 1fr;
   }
+
+  .logo-text h1 {
+    font-size: 1rem;
+  }
+
+  .logo-text span {
+    font-size: 0.6rem;
+  }
 }
 
 @media (max-width: 480px) {
@@ -724,5 +1071,9 @@
 
   .services-grid {
     grid-template-columns: 1fr;
+  }
+
+  .medical-particles {
+    display: none;
   }
 }
