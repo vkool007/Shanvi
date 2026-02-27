@@ -148,9 +148,9 @@ function App() {
             <p>
               Dr. Vinay Kumar is a highly qualified and experienced homoeopathic
               physician holding a B.H.M.S. (Bachelor of Homoeopathic Medicine and
-              Surgery) degree. With a deep passion for natural healing, he has
-              dedicated his career to providing effective homoeopathic treatments
-              for a wide range of diseases.
+              Surgery) degree from Ghazipur Government Homoeopathic College.
+              With a deep passion for natural healing, he has dedicated his career
+              to providing effective homoeopathic treatments for a wide range of diseases.
             </p>
             <p>
               At Dr. Vinay's Homoeopathic Clinic, Dr. Vinay Kumar combines traditional
@@ -170,7 +170,7 @@ function App() {
               <span className="highlight-icon">&#127891;</span>
               <div>
                 <h4>B.H.M.S. Qualified</h4>
-                <p>Bachelor of Homoeopathic Medicine and Surgery from a renowned university</p>
+                <p>Bachelor of Homoeopathic Medicine and Surgery from Ghazipur Government Homoeopathic College</p>
               </div>
             </div>
             <div className="highlight-item animate-slide-right delay-1">
